@@ -1,0 +1,77 @@
+{
+  "_keterangan": "Kamus metode PetaSkripsi. Kunci = nama baku metode. 'alias' = semua cara penulisan yang dicocokkan (huruf kecil, dicocokkan sebagai kata utuh). 'keluarga' = kelompok metode, dipakai untuk kemiripan level keluarga.",
+  "metode": {
+    "Waterfall": {"keluarga": "Pengembangan Perangkat Lunak", "alias": ["waterfall"]},
+    "Agile": {"keluarga": "Pengembangan Perangkat Lunak", "alias": ["agile"]},
+    "Scrum": {"keluarga": "Pengembangan Perangkat Lunak", "alias": ["scrum"]},
+    "Prototyping": {"keluarga": "Pengembangan Perangkat Lunak", "alias": ["prototyping"]},
+    "Rapid Application Development": {"keluarga": "Pengembangan Perangkat Lunak", "alias": ["rapid application development", "rad"]},
+    "Extreme Programming": {"keluarga": "Pengembangan Perangkat Lunak", "alias": ["extreme programming"]},
+
+    "Design Thinking": {"keluarga": "Desain UI/UX", "alias": ["design thinking"]},
+    "User Centered Design": {"keluarga": "Desain UI/UX", "alias": ["user centered design", "user-centered design", "ucd"]},
+    "Goal Directed Design": {"keluarga": "Desain UI/UX", "alias": ["goal directed design", "goal-directed design"]},
+    "Lean UX": {"keluarga": "Desain UI/UX", "alias": ["lean ux"]},
+
+    "Research and Development": {"keluarga": "Penelitian Pengembangan (R&D)", "alias": ["research and development", "research & development", "r&d"]},
+    "ADDIE": {"keluarga": "Penelitian Pengembangan (R&D)", "alias": ["addie"]},
+    "4D": {"keluarga": "Penelitian Pengembangan (R&D)", "alias": ["4d", "four-d"]},
+    "Borg and Gall": {"keluarga": "Penelitian Pengembangan (R&D)", "alias": ["borg and gall", "borg & gall", "borg dan gall"]},
+    "MDLC": {"keluarga": "Penelitian Pengembangan (R&D)", "alias": ["mdlc", "multimedia development life cycle"]},
+
+    "ISO/IEC 25010": {"keluarga": "Evaluasi Kualitas & Usability", "alias": ["iso/iec 25010", "iso 25010", "iso/iec25010", "iso25010"]},
+    "System Usability Scale": {"keluarga": "Evaluasi Kualitas & Usability", "alias": ["system usability scale", "sus"]},
+    "User Experience Questionnaire": {"keluarga": "Evaluasi Kualitas & Usability", "alias": ["user experience questionnaire", "ueq"]},
+    "WebQual": {"keluarga": "Evaluasi Kualitas & Usability", "alias": ["webqual"]},
+    "Importance Performance Analysis": {"keluarga": "Evaluasi Kualitas & Usability", "alias": ["importance performance analysis", "importance-performance analysis"]},
+    "DeLone and McLean": {"keluarga": "Evaluasi Kualitas & Usability", "alias": ["delone and mclean", "delone & mclean", "delone dan mclean", "delone mclean"]},
+    "Technology Acceptance Model": {"keluarga": "Evaluasi Kualitas & Usability", "alias": ["technology acceptance model", "tam"]},
+    "EUCS": {"keluarga": "Evaluasi Kualitas & Usability", "alias": ["end user computing satisfaction", "eucs"]},
+    "PIECES": {"keluarga": "Evaluasi Kualitas & Usability", "alias": ["pieces"]},
+    "Evaluasi Heuristik": {"keluarga": "Evaluasi Kualitas & Usability", "alias": ["heuristic evaluation", "evaluasi heuristik"]},
+
+    "Support Vector Machine": {"keluarga": "Machine Learning (Klasifikasi)", "alias": ["support vector machine", "svm"]},
+    "Naive Bayes": {"keluarga": "Machine Learning (Klasifikasi)", "alias": ["naive bayes", "naïve bayes"]},
+    "Random Forest": {"keluarga": "Machine Learning (Klasifikasi)", "alias": ["random forest"]},
+    "K-Nearest Neighbor": {"keluarga": "Machine Learning (Klasifikasi)", "alias": ["k-nearest neighbor", "k-nearest neighbors", "k-nearest neighbour", "knn"]},
+    "Decision Tree": {"keluarga": "Machine Learning (Klasifikasi)", "alias": ["decision tree", "c4.5"]},
+    "Logistic Regression": {"keluarga": "Machine Learning (Klasifikasi)", "alias": ["logistic regression", "regresi logistik"]},
+    "XGBoost": {"keluarga": "Machine Learning (Klasifikasi)", "alias": ["xgboost"]},
+
+    "K-Means": {"keluarga": "Clustering", "alias": ["k-means", "kmeans", "k means"]},
+    "DBSCAN": {"keluarga": "Clustering", "alias": ["dbscan"]},
+
+    "Linear Regression": {"keluarga": "Regresi & Peramalan", "alias": ["linear regression", "regresi linear", "regresi linier"]},
+    "ARIMA": {"keluarga": "Regresi & Peramalan", "alias": ["arima", "sarima"]},
+
+    "CNN": {"keluarga": "Deep Learning", "alias": ["convolutional neural network", "cnn"]},
+    "LSTM": {"keluarga": "Deep Learning", "alias": ["long short-term memory", "long short term memory", "lstm"]},
+    "BERT": {"keluarga": "Deep Learning", "alias": ["bert", "indobert", "roberta", "finbert"]},
+    "YOLO": {"keluarga": "Deep Learning", "alias": ["yolo", "yolov5", "yolov8", "yolov11"]},
+
+    "TF-IDF": {"keluarga": "NLP & Pemodelan Topik", "alias": ["tf-idf", "tfidf"]},
+    "BERTopic": {"keluarga": "NLP & Pemodelan Topik", "alias": ["bertopic"]},
+    "Latent Dirichlet Allocation": {"keluarga": "NLP & Pemodelan Topik", "alias": ["latent dirichlet allocation"]},
+
+    "SAW": {"keluarga": "Sistem Pendukung Keputusan (MCDM)", "alias": ["simple additive weighting", "saw"]},
+    "AHP": {"keluarga": "Sistem Pendukung Keputusan (MCDM)", "alias": ["analytical hierarchy process", "analytic hierarchy process", "ahp"]},
+    "TOPSIS": {"keluarga": "Sistem Pendukung Keputusan (MCDM)", "alias": ["topsis"]},
+    "MOORA": {"keluarga": "Sistem Pendukung Keputusan (MCDM)", "alias": ["moora"]},
+
+    "Forward Chaining": {"keluarga": "Sistem Pakar", "alias": ["forward chaining"]},
+    "Certainty Factor": {"keluarga": "Sistem Pakar", "alias": ["certainty factor"]},
+
+    "Logika Fuzzy": {"keluarga": "Logika Fuzzy", "alias": ["logika fuzzy", "fuzzy logic", "fuzzy"]},
+
+    "USE Questionnaire": {"keluarga": "Evaluasi Kualitas & Usability", "alias": ["use questionnaire"]},
+    "Game Experience Questionnaire": {"keluarga": "Evaluasi Kualitas & Usability", "alias": ["game experience questionnaire", "geq"]},
+    "OWASP": {"keluarga": "Keamanan Aplikasi", "alias": ["owasp"]},
+    "SFIA": {"keluarga": "Kerangka Kompetensi", "alias": ["skills framework for the information age", "sfia"]},
+    "Retrieval-Augmented Generation": {"keluarga": "Deep Learning", "alias": ["retrieval-augmented generation", "retrieval augmented generation", "rag"]},
+    "Design Science Research": {"keluarga": "Penelitian Pengembangan (R&D)", "alias": ["design science research methodology", "design science research", "dsrm"]},
+    "Lexicon-Based": {"keluarga": "NLP & Pemodelan Topik", "alias": ["lexicon-based", "lexicon based", "berbasis leksikon"]},
+
+    "SMOTE": {"keluarga": "Praproses Data", "alias": ["smote"]},
+    "Round Robin": {"keluarga": "Algoritma Penjadwalan", "alias": ["round robin"]}
+  }
+}

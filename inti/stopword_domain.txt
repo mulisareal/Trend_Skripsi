@@ -1,0 +1,33 @@
+# Stopword domain: kata yang sering muncul di judul skripsi TI
+# tetapi TIDAK menjelaskan topik apa yang diteliti.
+# Satu kata per baris. Teks setelah tanda # diabaikan.
+# Dasar pemilihan: tabel frekuensi dokumen (eksplorasi\frekuensi_kata.py).
+
+# --- kata penghubung / tujuan ---
+berbasis          # sisa salah ketik "berbasi" setelah normalisasi
+berdasarkan
+meningkatkan
+peningkatan
+membantu
+mengukur
+sarana
+hasil
+
+# --- nama wilayah (sisa studi kasus yang tidak tertangkap di Langkah 13) ---
+yogyakarta
+jogja
+daerah
+istimewa
+wilayah
+sleman
+bantul
+gunungkidul
+depok
+kabupaten
+kota
+indonesia
+
+# --- nama institusi ---
+uny
+universitas
+negeri

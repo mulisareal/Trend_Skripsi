@@ -1,0 +1,24 @@
+LAPORAN PEMBERSIHAN DATA PETASKRIPSI
+========================================
+Total judul               : 165
+Abstrak berhasil diambil  : 165
+  - dari PDF teks         : 159
+  - dari OCR/manual       : 6
+Kata kunci ditemukan      : 165
+Panjang abstrak (kata)    : min 113, rata-rata 212, maks 333
+
+Sebaran per tahun (tahun bebas pustaka):
+  2023: 19
+  2024: 31
+  2025: 67
+  2026: 48
+
+Perlu dicek (8):
+  [id 1] Sistem Informasi Prediksi Harga Sewa Indekos di Wilayah Yogyakarta Ber -> judul Indonesia diambil dari PDF (judul Excel berbahasa Inggris)
+  [id 2] Analysis and Development of a Website-Based Internship Information Sys -> judul berbahasa Inggris, versi Indonesia tidak ditemukan; hanya ada abstrak bahasa Inggris
+  [id 17] Improving UNY Robotic Team's Humanoid Robot Soccer Object Detection Us -> judul berbahasa Inggris, versi Indonesia tidak ditemukan; hanya ada abstrak bahasa Inggris
+  [id 26] Analisis Korelasi antara Tipe Konten terhadap Emosi Komentar dari Medi -> judul Indonesia diambil dari PDF (judul Excel berbahasa Inggris)
+  [id 27] Enhancing Mushroom Yield Productivity And Cultivation Efficiency Throu -> judul berbahasa Inggris, versi Indonesia tidak ditemukan
+  [id 57] Analisis Performa Berbagai Model CNN untuk Mendeteksi Alat Pelindung D -> judul Indonesia diambil dari PDF (judul Excel berbahasa Inggris)
+  [id 73] Business Intelligence: Pemodelan Analisis Prediktif Fenomena Turnover  -> judul Indonesia diambil dari PDF (judul Excel berbahasa Inggris)
+  [id 111] Development of Boarding House Web App Based on React.js -> judul berbahasa Inggris, versi Indonesia tidak ditemukan; hanya ada abstrak bahasa Inggris

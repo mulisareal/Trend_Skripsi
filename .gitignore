@@ -1,0 +1,5 @@
+data/mentah/
+data/rahasia/
+data/teks_manual/
+.venv/
+__pycache__/

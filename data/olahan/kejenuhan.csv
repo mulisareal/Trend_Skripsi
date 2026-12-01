@@ -1,0 +1,11 @@
+﻿topik,nama,jumlah,jumlah_baru,v,tren,kohesi,k,indeks,status
+7,Sistem Informasi,28,23,1.931,1.179,0.482,0.914,1.595,Jenuh
+1,Desain UI/UX,27,18,1.862,0.957,0.655,1.242,1.512,Jenuh
+5,Analisis Sentimen & Machine Learning,17,17,1.172,1.435,0.537,1.02,1.351,Jenuh
+2,Pengembangan & Kualitas Website,30,19,2.069,0.909,0.323,0.612,1.246,Wajar
+3,Aplikasi Mobile & Manajemen Data,22,16,1.517,1.043,0.361,0.685,1.134,Wajar
+4,Chatbot Layanan Informasi,5,2,0.345,0.574,0.78,1.481,0.839,Wajar
+6,VR/AR & Kecerdasan Buatan,11,8,0.759,1.043,0.459,0.871,0.831,Wajar
+8,Reservasi Online & Kepuasan Pengguna,7,6,0.483,1.23,0.54,1.025,0.809,Wajar
+0,Digitalisasi & Gamifikasi,5,2,0.345,0.574,0.651,1.235,0.716,Peluang
+9,Media Pembelajaran & Game Edukasi,12,4,0.828,0.478,0.516,0.98,0.688,Peluang
