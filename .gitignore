@@ -3,3 +3,5 @@ data/rahasia/
 data/teks_manual/
 .venv/
 __pycache__/
+.env
+bot/data/
