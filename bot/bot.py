@@ -7,6 +7,7 @@ Perintah:
   /tambah        : menambah jadwal timeline skripsi
   /jadwal        : melihat jadwal timeline milik sendiri
   /hapus         : menghapus jadwal
+  /web           : kode akses untuk melihat jadwal di web (/web baru = ganti kode)
 Bot otomatis mengingatkan 1 hari dan 1 jam sebelum jadwal.
 
 Cara menjalankan (dari folder petaskripsi):
@@ -28,7 +29,8 @@ FOLDER_PROYEK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(FOLDER_PROYEK))
 from inti.format_judul import periksa_judul  # noqa: E402
 from penyimpanan import (FORMAT_WAKTU, daftar_jadwal, hapus_jadwal,  # noqa: E402
-                         jadwal_mendatang, siapkan_db, tambah_jadwal, tandai_terkirim)
+                         jadwal_mendatang, kode_web, siapkan_db, tambah_jadwal,
+                         tandai_terkirim)
 
 # ---------------------------------------------------------------------------
 # Token & objek bot
@@ -57,6 +59,8 @@ TEKS_BANTUAN = (
     "Lihat semua jadwalmu.\n\n"
     "🗑️ /hapus <nomor>\n"
     "Hapus jadwal. Contoh: /hapus 3\n\n"
+    "🌐 /web\n"
+    "Dapatkan kode untuk melihat jadwalmu di web PetaSkripsi.\n\n"
     "⏰ Aku akan mengingatkanmu 1 hari dan 1 jam sebelum jadwal."
 )
 CONTOH_TAMBAH = "Contoh: /tambah 2026-12-10 09:00 | Bimbingan Bab 2"
@@ -182,6 +186,16 @@ def perintah_hapus(message):
         bot.reply_to(message, f"Jadwal nomor {nomor} tidak ada di daftarmu.")
 
 
+@bot.message_handler(commands=["web"])
+def perintah_web(message):
+    buat_baru = isi_perintah(message).lower() == "baru"
+    kode = kode_web(message.chat.id, buat_baru=buat_baru)
+    bot.reply_to(message, f"🌐 Kode akses web{' baru' if buat_baru else ''}mu: {kode}\n\n"
+                          "Buka web PetaSkripsi → halaman \"Jadwal Saya\", lalu masukkan kode ini.\n"
+                          "Jangan bagikan kode ini ke orang lain.\n"
+                          "Ganti kode dengan /web baru (kode lama tidak berlaku lagi).")
+
+
 @bot.message_handler(func=lambda message: True)
 def pesan_lain(message):
     bot.reply_to(message, "Aku belum paham pesan itu 🙂 Ketik /help untuk melihat perintah.")
@@ -202,7 +216,7 @@ def cek_pengingat(sekarang=None):
         waktu = datetime.strptime(j["waktu"], FORMAT_WAKTU)
         sisa = waktu - sekarang
         info = f"{j['kegiatan']}\n🕒 {format_waktu(waktu)}"
-        if not j["sudah_1jam"] and sisa <= timedelta(hours=1):
+        if not j["sudah_1jam"] and sisa <= timedelta(hour=1):
             kirim_ke(j["chat_id"], f"⏰ Sebentar lagi ({teks_sisa(sisa)})!\n\n{info}")
             tandai_terkirim(j["id"], "sudah_1jam")
             tandai_terkirim(j["id"], "sudah_1hari")

@@ -72,9 +72,9 @@ _BATAS = r"(?=\s+(?:menggunakan|dengan|berbasis|melalui|untuk|sebagai|dalam|berd
 
 _POLA_STUDI_KASUS = [
     # (Studi Kasus: Puskesmas Wates)
-    re.compile(r"\(\s*studi\s+kasus\s*:?\s*(?:pada|di)?\s*(?P<sk>[^)]+?)\s*\)", re.I),
+    re.compile(r"\(\s*studi\s+kasus\s*:?\s*(?:(?:pada|di)\s+)?(?P<sk>[^)]+?)\s*\)", re.I),
     # ... Studi Kasus: Usaha Makanan "Masakan Selera Anda"  /  ... Studi Kasus Posyandu Handayani
-    re.compile(r"(?:\bpada\s+)?\bstudi\s+kasus\s*:?\s*(?:pada|di)?\s*(?P<sk>.+?)" + _BATAS, re.I),
+    re.compile(r"(?:\bpada\s+)?\bstudi\s+kasus\s*:?\s*(?:(?:pada|di)\s+)?(?P<sk>.+?)" + _BATAS, re.I),
     # ... di SMK Negeri 2 Depok  /  ... pada UMKM Batik Semolhodra
     re.compile(r"\b(?:pada|di)\s+(?P<sk>" + _JENIS_INSTANSI + r"\b.*?)" + _BATAS, re.I),
 ]

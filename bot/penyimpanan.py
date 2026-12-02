@@ -6,6 +6,7 @@ Setiap jadwal punya chat_id pemiliknya, jadi tiap mahasiswa hanya melihat
 dan menghapus jadwalnya sendiri.
 """
 
+import secrets
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -38,6 +39,10 @@ def siapkan_db():
                  kegiatan    TEXT NOT NULL,
                  sudah_1hari INTEGER DEFAULT 0,
                  sudah_1jam  INTEGER DEFAULT 0)""")
+    # kode akses supaya mahasiswa bisa melihat jadwalnya sendiri di web
+    _ubah("""CREATE TABLE IF NOT EXISTS kode_web (
+                 chat_id INTEGER PRIMARY KEY,
+                 kode    TEXT NOT NULL UNIQUE)""")
 
 
 def tambah_jadwal(chat_id, waktu, kegiatan):
@@ -66,3 +71,30 @@ def tandai_terkirim(id_jadwal, kolom):
     if kolom not in ("sudah_1hari", "sudah_1jam"):
         raise ValueError(f"kolom tidak dikenal: {kolom}")
     _ubah(f"UPDATE jadwal SET {kolom} = 1 WHERE id = ?", (id_jadwal,))
+
+
+# ---------------------------------------------------------------------------
+# Kode akses web
+# ---------------------------------------------------------------------------
+HURUF_KODE = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"   # tanpa O/0/I/1 agar tidak tertukar
+PANJANG_KODE = 6
+
+
+def kode_web(chat_id, buat_baru=False):
+    """Kode akses web milik mahasiswa. Dibuat otomatis jika belum ada (atau jika buat_baru)."""
+    if not buat_baru:
+        ada = _ambil("SELECT kode FROM kode_web WHERE chat_id = ?", (chat_id,))
+        if ada:
+            return ada[0]["kode"]
+    while True:
+        kode = "".join(secrets.choice(HURUF_KODE) for _ in range(PANJANG_KODE))
+        if not _ambil("SELECT 1 FROM kode_web WHERE kode = ?", (kode,)):
+            break
+    _ubah("INSERT OR REPLACE INTO kode_web (chat_id, kode) VALUES (?, ?)", (chat_id, kode))
+    return kode
+
+
+def pemilik_kode(kode):
+    """chat_id pemilik kode akses, atau None jika kode tidak dikenal."""
+    hasil = _ambil("SELECT chat_id FROM kode_web WHERE kode = ?", (kode.strip().upper(),))
+    return hasil[0]["chat_id"] if hasil else None
