@@ -1,7 +1,9 @@
 """
-penyimpanan.py — database SQLite untuk bot: pelanggan dan jadwal.
+penyimpanan.py — database SQLite untuk bot: jadwal timeline skripsi tiap mahasiswa.
 
 File database: bot/data/bot.db (dibuat otomatis, TIDAK di-upload ke GitHub).
+Setiap jadwal punya chat_id pemiliknya, jadi tiap mahasiswa hanya melihat
+dan menghapus jadwalnya sendiri.
 """
 
 import sqlite3
@@ -12,11 +14,8 @@ LOKASI_DB = Path(__file__).resolve().parent / "data" / "bot.db"
 FORMAT_WAKTU = "%Y-%m-%d %H:%M"          # contoh: 2026-12-10 09:00
 
 
-# ---------------------------------------------------------------------------
-# Fungsi dasar
-# ---------------------------------------------------------------------------
 def _ubah(sql, parameter=()):
-    """Untuk INSERT / UPDATE / DELETE. Mengembalikan (jumlah baris berubah, id baris baru)."""
+    """Untuk INSERT / DELETE / UPDATE. Mengembalikan (jumlah baris berubah, id baris baru)."""
     with closing(sqlite3.connect(LOKASI_DB)) as kon:
         kursor = kon.execute(sql, parameter)
         kon.commit()
@@ -32,52 +31,34 @@ def _ambil(sql, parameter=()):
 
 def siapkan_db():
     LOKASI_DB.parent.mkdir(exist_ok=True)
-    _ubah("""CREATE TABLE IF NOT EXISTS pelanggan (
-                 chat_id      INTEGER PRIMARY KEY,
-                 nama         TEXT,
-                 waktu_daftar TEXT)""")
     _ubah("""CREATE TABLE IF NOT EXISTS jadwal (
                  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                 chat_id     INTEGER NOT NULL,
                  waktu       TEXT NOT NULL,
-                 acara       TEXT NOT NULL,
-                 keterangan  TEXT,
+                 kegiatan    TEXT NOT NULL,
                  sudah_1hari INTEGER DEFAULT 0,
                  sudah_1jam  INTEGER DEFAULT 0)""")
 
 
-# ---------------------------------------------------------------------------
-# Pelanggan
-# ---------------------------------------------------------------------------
-def tambah_pelanggan(chat_id, nama, waktu_daftar):
-    jumlah, _ = _ubah("INSERT OR IGNORE INTO pelanggan VALUES (?, ?, ?)",
-                      (chat_id, nama, waktu_daftar))
-    return jumlah == 1                     # False = sudah berlangganan sebelumnya
-
-
-def hapus_pelanggan(chat_id):
-    jumlah, _ = _ubah("DELETE FROM pelanggan WHERE chat_id = ?", (chat_id,))
-    return jumlah == 1                     # False = memang belum berlangganan
-
-
-def daftar_pelanggan():
-    return [b["chat_id"] for b in _ambil("SELECT chat_id FROM pelanggan")]
-
-
-# ---------------------------------------------------------------------------
-# Jadwal
-# ---------------------------------------------------------------------------
-def tambah_jadwal(waktu, acara, keterangan=""):
-    _, id_baru = _ubah("INSERT INTO jadwal (waktu, acara, keterangan) VALUES (?, ?, ?)",
-                       (waktu, acara, keterangan))
+def tambah_jadwal(chat_id, waktu, kegiatan):
+    _, id_baru = _ubah("INSERT INTO jadwal (chat_id, waktu, kegiatan) VALUES (?, ?, ?)",
+                       (chat_id, waktu, kegiatan))
     return id_baru
 
 
-def hapus_jadwal(id_jadwal):
-    jumlah, _ = _ubah("DELETE FROM jadwal WHERE id = ?", (id_jadwal,))
+def daftar_jadwal(chat_id):
+    """Semua jadwal milik satu mahasiswa, urut dari yang paling dekat."""
+    return _ambil("SELECT * FROM jadwal WHERE chat_id = ? ORDER BY waktu", (chat_id,))
+
+
+def hapus_jadwal(chat_id, id_jadwal):
+    # "AND chat_id = ?" supaya mahasiswa tidak bisa menghapus jadwal milik orang lain
+    jumlah, _ = _ubah("DELETE FROM jadwal WHERE id = ? AND chat_id = ?", (id_jadwal, chat_id))
     return jumlah == 1
 
 
 def jadwal_mendatang(sekarang):
+    """Jadwal semua mahasiswa yang waktunya belum lewat (dipakai pengingat)."""
     return _ambil("SELECT * FROM jadwal WHERE waktu >= ? ORDER BY waktu", (sekarang,))
 
 

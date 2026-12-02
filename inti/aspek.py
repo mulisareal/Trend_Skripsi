@@ -121,14 +121,6 @@ def bersihkan_objek(teks):
     teks = re.sub(r"(?<!\w)[.-]+|[.-]+(?!\w)", " ", teks)  # titik/strip yang berdiri sendiri
     return re.sub(r"\s+", " ", teks).strip().lower()
 
-from inti.aspek import _POLA_PLATFORM, bersihkan_objek
-
-j = "Pengembangan Sistem Arsip Dokumen Digital Berbasis Website"
-mp = _POLA_PLATFORM.search(j)
-print(mp.group("p") if mp else "")
-print(repr(_POLA_PLATFORM.sub(" ", j)))
-print(repr(bersihkan_objek("Pengembangan Sistem Arsip Dokumen Digital  ")))
-print(repr(bersihkan_objek("Rancang Bangun Aplikasi \"Pantau-Gizi\" Menggunakan Metode")))
 
 # ---------------------------------------------------------------------------
 # Fungsi utama
